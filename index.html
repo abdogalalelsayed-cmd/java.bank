@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بنك أسئلة الجافا - م/ عبدالله جلال | Delta University</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="البوابة التفاعلية لبنك أسئلة لغة البرمجة جافا (Java) تحت إشراف م/ عبدالله جلال - جامعة الدلتا للعلوم والتكنولوجيا. تدريب تفاعلي، إحصائيات حية، ووضع دراسة واختبار.">
+  <meta name="keywords" content="Java, Java Programming, Delta University, عبدالله جلال, برمجة جافا, بنك أسئلة جافا, جامعة الدلتا">
+  <meta name="author" content="م/ عبدالله جلال">
+  
+  <!-- Favicon placeholder or style reference -->
+  <link rel="icon" type="image/svg+xml" href="https://apply.deltauniv.edu.eg/assets/images/logo/delta/logo.svg">
+
+  <!-- Link CSS stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background decorative glows (glassmorphic theme enhancements) -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Header Section -->
+  <header>
+    <!-- Header Controls (Theme & Language Selector) -->
+    <div class="header-controls">
+      <div class="lang-selector">
+        <button class="lang-btn active" id="lang-ar">عربي</button>
+        <button class="lang-btn" id="lang-en">English</button>
+      </div>
+
+      <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+        <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Moon Icon (Default for dark mode) -->
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- University & Instructor Bar -->
+    <div class="university-bar">
+      <!-- Delta University Logo & Info -->
+      <div class="university-logo-container">
+        <img src="delta_logo.svg" alt="Delta University Logo" class="uni-logo" onerror="this.src='https://apply.deltauniv.edu.eg/assets/images/logo/delta/logo.svg';">
+        <div class="uni-info">
+          <div class="uni-title-ar">جامعة الدلتا للعلوم والتكنولوجيا</div>
+          <div class="uni-title-en">Delta University for Science & Technology</div>
+        </div>
+      </div>
+
+      <!-- Instructor Badge -->
+      <div class="instructor-badge">
+        <span class="inst-prefix">إشراف وتدريس</span>
+        <span class="inst-name">م/ عبدالله جلال</span>
+      </div>
+    </div>
+
+    <!-- Main App Title -->
+    <div class="main-title-section">
+      <h1 style="font-weight: 800; background: linear-gradient(135deg, var(--text-main) 30%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">بنك الأسئلة التفاعلي لبرمجة جافا</h1>
+      <p>أكثر من 200 سؤال وجواب مع التفسير العلمي المفصل باللغة العربية</p>
+    </div>
+  </header>
+
+  <!-- Interactive Dashboard -->
+  <section class="dashboard">
+    <!-- Search and Filter Panel -->
+    <div class="search-filter-panel">
+      <!-- Search Box -->
+      <div class="search-box-wrapper">
+        <span class="search-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input type="text" id="search-input" class="search-input" placeholder="ابحث برقم السؤال، نص السؤال، أو الإجابة... (مثال: loop, final)">
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="category-scroll-container" id="category-tabs">
+        <!-- Dynamic buttons will be inserted here by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Live Performance Statistics Panel -->
+    <div class="stats-panel">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">عدد أسئلة القسم</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-answered">0</div>
+          <div class="stat-label">المجاب عنها</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-correct">0</div>
+          <div class="stat-label">الإجابات الصحيحة</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-score">0%</div>
+          <div class="stat-label">معدل الدقة</div>
+        </div>
+      </div>
+
+      <!-- Overall progress section -->
+      <div class="progress-section">
+        <div class="progress-label-row">
+          <span>معدل الإنجاز العام</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Mode Selector Panel (Quiz vs Study Mode) -->
+      <div class="mode-selector-panel">
+        <button class="mode-btn active" id="mode-quiz" data-mode="quiz">
+          <span style="display: inline-flex; align-items: center; gap: 6px; justify-content: center;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            وضع الاختبار (Quiz)
+          </span>
+        </button>
+        <button class="mode-btn" id="mode-study" data-mode="study">
+          <span style="display: inline-flex; align-items: center; gap: 6px; justify-content: center;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            وضع الدراسة (Study)
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Container for Dynamically Rendered Questions -->
+  <main class="questions-container" id="questions-container">
+    <!-- Dynamic question cards will be injected here -->
+  </main>
+
+  <!-- Pagination Controls -->
+  <div class="pagination-controls" id="pagination-controls">
+    <button class="page-btn" id="prev-page" disabled>
+      <span style="display: inline-flex; align-items: center; gap: 5px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        السابق
+      </span>
+    </button>
+    <span class="page-info" id="page-info">صفحة 1 من 1</span>
+    <button class="page-btn" id="next-page" disabled>
+      <span style="display: inline-flex; align-items: center; gap: 5px;">
+        التالي
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg);"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- Bottom Page Footer -->
+  <footer>
+    <p>جميع الحقوق محفوظة © 2026 | م/ عبدالله جلال</p>
+    <p class="footer-uni">جامعة الدلتا للعلوم والتكنولوجيا - كلية الحاسبات والمعلومات</p>
+  </footer>
+
+  <!-- Floating Scroll To Top Button -->
+  <button class="scroll-top-btn" id="scroll-top" aria-label="الرجوع للأعلى">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <!-- Interactive toast message for clipboard copying -->
+  <div class="toast-msg" id="toast-msg">تم نسخ الكود البرمجي بنجاح! ✔️</div>
+
+  <!-- JavaScript Databases and Controllers -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
